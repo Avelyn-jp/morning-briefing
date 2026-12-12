@@ -1,0 +1,56 @@
+name: Deploy Morning Briefing & Notify
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Notify Android via ntfy
+        if: success()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "NTFY_TOPIC secret is not set; skipping notification."
+            exit 0
+          fi
+          TODAY_COMPACT=$(TZ=Asia/Tokyo date +%Y%m%d)
+          TODAY_DOT=$(TZ=Asia/Tokyo date +%Y.%m.%d)
+          PAGE_URL="https://avelyn-jp.github.io/morning-briefing/?v=${TODAY_COMPACT}"
+          curl -fsS \
+            -H "Title: Morning Briefing ${TODAY_DOT}" \
+            -H "Click: ${PAGE_URL}" \
+            -H "Tags: sunrise" \
+            -d "今日の朝会カードを公開しました（タップで開く）" \
+            "https://ntfy.sh/${NTFY_TOPIC}"

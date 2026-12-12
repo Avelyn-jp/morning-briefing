@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Briefing</title>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --tag-bg: #eef2ff;
+      --tag-text: #1d4ed8;
+      --warn-yellow-text: #92400e;
+      --warn-yellow-bg: #fef3c7;
+      --warn-red-text: #991b1b;
+      --warn-red-bg: #fee2e2;
+      --cold-blue-text: #1e40af;
+      --cold-blue-bg: #dbeafe;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-subtle: #182235;
+        --text: #f3f4f6;
+        --text-muted: #9ca3af;
+        --border: #243044;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.14);
+        --tag-bg: rgba(96, 165, 250, 0.16);
+        --tag-text: #93c5fd;
+        --warn-yellow-text: #fde68a;
+        --warn-yellow-bg: rgba(245, 158, 11, 0.22);
+        --warn-red-text: #fca5a5;
+        --warn-red-bg: rgba(239, 68, 68, 0.22);
+        --cold-blue-text: #93c5fd;
+        --cold-blue-bg: rgba(59, 130, 246, 0.22);
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px 12px 28px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 4px 4px 2px;
+      gap: 8px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .date {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    /* Weather Table */
+    .weather-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 12px;
+    }
+
+    .weather-table th,
+    .weather-table td {
+      text-align: center;
+      padding: 6px 2px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      vertical-align: middle;
+      word-break: keep-all;
+    }
+
+    .weather-table thead th {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 6px 2px;
+    }
+
+    .weather-table thead th:first-child {
+      border-top-left-radius: 8px;
+    }
+
+    .weather-table thead th:last-child {
+      border-top-right-radius: 8px;
+    }
+
+    .weather-table tbody th {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      width: 15%;
+    }
+
+    .weather-table tbody tr:last-child th,
+    .weather-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .wx-icon {
+      font-size: 26px;
+      line-height: 1.2;
+      display: inline-block;
+    }
+
+    .na-cell {
+      font-size: 9px;
+      line-height: 1.15;
+      color: var(--text-muted);
+    }
+
+    .val-yellow {
+      color: var(--warn-yellow-text);
+      background: var(--warn-yellow-bg);
+      font-weight: 700;
+      border-radius: 6px;
+    }
+
+    .val-red {
+      color: var(--warn-red-text);
+      background: var(--warn-red-bg);
+      font-weight: 700;
+      border-radius: 6px;
+    }
+
+    .val-blue {
+      color: var(--cold-blue-text);
+      background: var(--cold-blue-bg);
+      font-weight: 700;
+      border-radius: 6px;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .meta-label {
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* News */
+    .news-group {
+      margin-top: 12px;
+    }
+
+    .news-group:first-of-type {
+      margin-top: 0;
+    }
+
+    .news-cat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tag-text);
+      background: var(--tag-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .news-item {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .news-group .news-item:first-of-type {
+      border-top: none;
+      padding-top: 2px;
+    }
+
+    .news-headline {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .news-point,
+    .news-bg {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.55;
+    }
+
+    .news-label {
+      font-weight: 700;
+      color: var(--text);
+      margin-right: 4px;
+    }
+
+    /* Phrase */
+    .phrase-box {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .phrase-en {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+
+    .phrase-ja {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .phrase-detail {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .phrase-detail strong {
+      color: var(--text);
+    }
+
+    /* Spark */
+    .spark-body {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .spark-action {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Sources */
+    footer {
+      padding: 4px 4px 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      margin-right: 10px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">MORNING BRIEFING</div>
+      <div class="date">2026.12.12 Sat</div>
+    </header>
+
+    <section class="card">
+      <div class="section-title">🌤 WEATHER &amp; OUTFIT（市ヶ谷・千代田区）</div>
+      <p class="lead">曇り中心で雨の心配はなく、夜は10℃前後まで冷えるためコートが安心です。</p>
+
+      <table class="weather-table" aria-label="千代田区の3時間天気">
+        <thead>
+          <tr>
+            <th>時</th>
+            <th>6</th>
+            <th>9</th>
+            <th>12</th>
+            <th>15</th>
+            <th>18</th>
+            <th>21</th>
+            <th>0</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>天気</th>
+            <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
+            <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
+            <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
+            <td><span class="wx-icon" aria-label="晴れ">☀️</span></td>
+            <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
+            <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
+            <td><span class="wx-icon" aria-label="晴れ">☀️</span></td>
+          </tr>
+          <tr>
+            <th>℃</th>
+            <td>10.5</td>
+            <td>11.5</td>
+            <td>14.0</td>
+            <td>15.1</td>
+            <td>12.1</td>
+            <td>10.3</td>
+            <td>8.8</td>
+          </tr>
+          <tr>
+            <th>降水%</th>
+            <td class="na-cell">取得不可</td>
+            <td class="na-cell">取得不可</td>
+            <td class="na-cell">取得不可</td>
+            <td>0</td>
+            <td>20</td>
+            <td>40</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <th>風m</th>
+            <td>1</td>
+            <td>1</td>
+            <td>1</td>
+            <td>1</td>
+            <td>2</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="meta-list">
+        <div class="meta-row">
+          <span class="meta-label">服装</span>
+          <span class="meta-value">長袖＋コート</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">警報</span>
+          <span class="meta-value">なし</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">🌐 TOP NEWS（過去24時間）</div>
+      <p class="lead">次期防衛費66.3兆円の方針表明や国産AI提携、ウクライナ年末年始の一時停戦合意が大きな動きです。</p>
+
+      <div class="news-group">
+        <span class="news-cat">防衛・自衛隊・国内防衛産業</span>
+
+        <article class="news-item">
+          <h2 class="news-headline">次期防衛費、5年間で66.3兆円規模の方針を表明</h2>
+          <p class="news-point"><span class="news-label">要点</span>高市首相は2027年度からの5年間で防衛費を約66.3兆円、安保関連経費を含め約90兆円とする方針を示した。</p>
+          <p class="news-bg"><span class="news-label">背景</span>現行計画の43兆円から大幅増額となる一方、防衛省の要求と財政規律派の間で調整が続き、後半の財源には法人課税も検討される。</p>
+        </article>
+
+        <article class="news-item">
+          <h2 class="news-headline">12式地対艦誘導弾（艦発型）、試験成功で開発完了へ目処</h2>
+          <p class="news-point"><span class="news-label">要点</span>防衛省は試験艦「あすか」から硫黄島近海で計6回の発射試験を行い、予定通りの飛しょうを確認したと発表した。</p>
+          <p class="news-bg"><span class="news-label">背景</span>相手の脅威圏外から対処するスタンド・オフ防衛能力の中核装備であり、2026年度末の開発完了に向けて大きく前進した。</p>
+        </article>
+      </div>
+
+      <div class="news-group">
+        <span class="news-cat">AI・データテック</span>
+
+        <article class="news-item">
+          <h2 class="news-headline">OpenAI、動画と音声を直接理解する「GPT-6.3 Astra」を発表</h2>
+          <p class="news-point"><span class="news-label">要点</span>音声や映像を変換せずそのまま処理でき、同料金のまま前世代の約3倍の利用枠で段階提供が始まる。</p>
+          <p class="news-bg"><span class="news-label">背景</span>従来の文字起こしや静止画抽出では拾えない声色や細かな動きを捉え、業務向けツールや開発支援の精度を引き上げる狙いがある。</p>
+        </article>
+
+        <article class="news-item">
+          <h2 class="news-headline">日立とSakana AIが戦略提携、国産AIで重要インフラを防衛</h2>
+          <p class="news-point"><span class="news-label">要点</span>Sakana AIのセキュリティ特化モデルと日立の制御システム知見を融合し、サイバー防御とソブリンAI基盤を共同開発する。</p>
+          <p class="news-bg"><span class="news-label">背景</span>電力網や工場など社会インフラへの脅威が増す中、機密データを安全に保てる国産AIと自動防御の需要が急速に高まっている。</p>
+        </article>
+      </div>
+
+      <div class="news-group">
+        <span class="news-cat">国内外の主要ニュース</span>
+
+        <article class="news-item">
+          <h2 class="news-headline">米ロ首脳が電話会談、年末年始と正教クリスマスの一時停戦で一致</h2>
+          <p class="news-point"><span class="news-label">要点</span>年末年始と1月上旬の2回の一時停戦および計3,400人超の捕虜交換で一致し、ゼレンスキー大統領も支持を表明した。</p>
+          <p class="news-bg"><span class="news-label">背景</span>ロシア側の要請で行われた約45分の会談を契機に、一時停戦を永続的な和平交渉へつなげられるかが今後の焦点となる。</p>
+        </article>
+
+        <article class="news-item">
+          <h2 class="news-headline">市川市動植物園のニホンザル「パンチくん」急死、海外でも追悼</h2>
+          <p class="news-point"><span class="news-label">要点</span>ぬいぐるみを抱く姿で世界的に親しまれたニホンザル「パンチくん」が11日に死亡し、ロイター通信も世界へ速報した。</p>
+          <p class="news-bg"><span class="news-label">背景</span>米ホワイトハウス公式SNSで取り上げられるなど海外での注目度が極めて高く、国内外で悼む声が広がっている。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">💬 TODAY'S PHRASE</div>
+      <p class="lead">冷え込む日にそのまま使える、相手を気遣うひと言です。</p>
+
+      <div class="phrase-box">
+        <div class="phrase-en">Wrap up warm!</div>
+        <div class="phrase-ja">暖かくしてね！</div>
+      </div>
+
+      <p class="phrase-detail"><strong>使う場面：</strong>寒い朝に家族や同僚を見送るとき、チャットの締めに添えるとき。</p>
+      <p class="phrase-detail"><strong>ひとこと：</strong>wrap up はコートやマフラーで体を包むイメージ。Stay warm より少し親しみやすい表現です。</p>
+    </section>
+
+    <section class="card">
+      <div class="section-title">✨ TODAY'S SPARK</div>
+      <p class="lead">冬至を待たず、東京の夕方はいま季節の折り返し地点にいます。</p>
+
+      <p class="spark-body">1年で一番早く日が暮れるのは冬至（12月22日ごろ）だと思われがちですが、実は東京の日の入りが最も早いのは12月上旬から今ごろにかけてです。今日の日の入りは16時28分。すでに「夕方の底」にあり、冬至を待たずにこれから少しずつ明るさが戻っていきます。この不思議なズレを生むのが、地球の公転軌道がわずかな楕円であることと地軸の傾きによる「均時差」です。太陽が真南に来る時刻が12月は毎日少しずつ遅れるため、日の出が遅くなる一方で、夕暮れはひと足先に春へ向かい始めているのです。</p>
+
+      <p class="spark-action">今日の小さな楽しみ：16時半ごろに一度だけ空を見上げて、「もうすぐ夕方が伸び始める」と季節の折り返しを感じてみてください。</p>
+    </section>
+
+    <footer>
+      出典：
+      <a href="https://tenki.jp/forecast/3/16/4410/13101/3hours.html" target="_blank" rel="noopener">tenki.jp（千代田区 3時間天気）</a>
+      <a href="https://tenki.jp/bousai/warn/3/16/1310100/" target="_blank" rel="noopener">tenki.jp（千代田区 警報・注意報）</a>
+      <a href="https://www.mod.go.jp/j/press/" target="_blank" rel="noopener">防衛省・自衛隊</a>
+      <a href="https://www.itmedia.co.jp/aiplus/" target="_blank" rel="noopener">ITmedia AI＋</a>
+      <a href="https://www3.nhk.or.jp/news/" target="_blank" rel="noopener">NHK NEWS WEB</a>
+      <a href="https://jp.reuters.com/" target="_blank" rel="noopener">ロイター日本語版</a>
+    </footer>
+  </div>
+</body>
+</html>
