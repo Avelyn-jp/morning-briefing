@@ -47,7 +47,7 @@ jobs:
           fi
           TODAY_COMPACT=$(TZ=Asia/Tokyo date +%Y%m%d)
           TODAY_DOT=$(TZ=Asia/Tokyo date +%Y.%m.%d)
-          PAGE_URL="https://avelyn-jp.github.io/morning-briefing/?v=${TODAY_COMPACT}"
+          PAGE_URL="https://avelyn-jp.github.io/morning-briefing/?v=${TODAY_COMPACT}-${GITHUB_RUN_NUMBER}"
           curl -fsS \
             -H "Title: Morning Briefing ${TODAY_DOT}" \
             -H "Click: ${PAGE_URL}" \
