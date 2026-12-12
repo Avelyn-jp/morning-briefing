@@ -171,7 +171,7 @@
     }
 
     .wx-icon {
-      font-size: 26px;
+      font-size: 28px;
       line-height: 1.2;
       display: inline-block;
     }
@@ -184,21 +184,18 @@
       color: var(--warn-yellow-text);
       background: var(--warn-yellow-bg);
       font-weight: 700;
-      border-radius: 6px;
     }
 
     .val-red {
       color: var(--warn-red-text);
       background: var(--warn-red-bg);
       font-weight: 700;
-      border-radius: 6px;
     }
 
     .val-blue {
       color: var(--cold-blue-text);
       background: var(--cold-blue-bg);
       font-weight: 700;
-      border-radius: 6px;
     }
 
     .meta-list {
@@ -349,12 +346,12 @@
   <div class="container">
     <header>
       <div class="brand">MORNING BRIEFING</div>
-      <div class="date">2026.12.12 Sat</div>
+      <div class="date">2026.12.13 Sun</div>
     </header>
 
     <section class="card">
       <div class="section-title">🌤 WEATHER &amp; OUTFIT（市ヶ谷・千代田区）</div>
-      <p class="lead">曇り中心で雨の心配はなく、夜は10℃前後まで冷えるためコートが安心です。</p>
+      <p class="lead">日中は曇りで肌寒く、夜遅くから雨になるためコートと折りたたみ傘が安心です。</p>
 
       <table class="weather-table" aria-label="千代田区の3時間天気">
         <thead>
@@ -375,40 +372,40 @@
             <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
             <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
             <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
-            <td><span class="wx-icon" aria-label="晴れ">☀️</span></td>
             <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
             <td><span class="wx-icon" aria-label="曇り">☁️</span></td>
-            <td><span class="wx-icon" aria-label="晴れ">☀️</span></td>
+            <td><span class="wx-icon" aria-label="雨">☔</span></td>
+            <td><span class="wx-icon" aria-label="雨">☔</span></td>
           </tr>
           <tr>
             <th>℃</th>
-            <td>10.5</td>
-            <td>11.5</td>
-            <td>14.0</td>
-            <td>15.1</td>
-            <td>12.1</td>
-            <td>10.3</td>
-            <td>8.8</td>
+            <td>7</td>
+            <td>9</td>
+            <td>11</td>
+            <td>11</td>
+            <td>10</td>
+            <td>8</td>
+            <td>8</td>
           </tr>
           <tr>
             <th>降水%</th>
-            <td class="na-cell">—</td>
-            <td class="na-cell">—</td>
-            <td class="na-cell">—</td>
-            <td>0</td>
+            <td>10</td>
+            <td>10</td>
             <td>20</td>
-            <td>40</td>
-            <td>0</td>
+            <td>30</td>
+            <td class="val-yellow">60</td>
+            <td class="val-red">70</td>
+            <td class="val-red">80</td>
           </tr>
           <tr>
             <th>風m</th>
-            <td>1</td>
-            <td>1</td>
-            <td>1</td>
-            <td>1</td>
             <td>2</td>
+            <td>3</td>
             <td>2</td>
-            <td>2</td>
+            <td>3</td>
+            <td>3</td>
+            <td>3</td>
+            <td>3</td>
           </tr>
         </tbody>
       </table>
@@ -419,6 +416,10 @@
           <span class="meta-value">長袖＋コート</span>
         </div>
         <div class="meta-row">
+          <span class="meta-label">雨具</span>
+          <span class="meta-value">折りたたみ傘（夜遅く）</span>
+        </div>
+        <div class="meta-row">
           <span class="meta-label">警報</span>
           <span class="meta-value">なし</span>
         </div>
@@ -427,21 +428,21 @@
 
     <section class="card">
       <div class="section-title">🌐 TOP NEWS（過去24時間）</div>
-      <p class="lead">次期防衛費66.3兆円の方針表明や国産AI提携、ウクライナ年末年始の一時停戦合意が大きな動きです。</p>
+      <p class="lead">米空母の横須賀帰港や日本の防衛費に対する米側の反応、セルビアの工場爆発とG20訪米が焦点です。</p>
 
       <div class="news-group">
         <span class="news-cat">防衛・自衛隊・国内防衛産業</span>
 
         <article class="news-item">
-          <h2 class="news-headline">次期防衛費、5年間で66.3兆円規模の方針を表明</h2>
-          <p class="news-point"><span class="news-label">要点</span>高市首相は2027年度からの5年間で防衛費を約66.3兆円、安保関連経費を含め約90兆円とする方針を示した。</p>
-          <p class="news-bg"><span class="news-label">背景</span>現行計画の43兆円から大幅増額となる一方、防衛省の要求と財政規律派の間で調整が続き、後半の財源には法人課税も検討される。</p>
+          <h2 class="news-headline">米原子力空母「ジョージ・ワシントン」、約7か月ぶりに横須賀へ帰港</h2>
+          <p class="news-point"><span class="news-label">要点</span>米海軍の原子力空母ジョージ・ワシントンが12日午前9時ごろ、休養や補給のため横須賀港へ入港した。</p>
+          <p class="news-bg"><span class="news-label">背景</span>5月下旬の出港以降、フィリピン海での演習や中東海域での商船保護などの長期任務を終え、母港での維持・整備に入る。</p>
         </article>
 
         <article class="news-item">
-          <h2 class="news-headline">12式地対艦誘導弾（艦発型）、試験成功で開発完了へ目処</h2>
-          <p class="news-point"><span class="news-label">要点</span>防衛省は試験艦「あすか」から硫黄島近海で計6回の発射試験を行い、予定通りの飛しょうを確認したと発表した。</p>
-          <p class="news-bg"><span class="news-label">背景</span>相手の脅威圏外から対処するスタンド・オフ防衛能力の中核装備であり、2026年度末の開発完了に向けて大きく前進した。</p>
+          <h2 class="news-headline">日本の防衛費GDP比3％方針に対し、米国防総省側は5％要求を維持</h2>
+          <p class="news-point"><span class="news-label">要点</span>日本の次期防衛費方針を米国務省が評価する一方、米国防総省当局者は同盟国へのGDP比5％要求を改めて強調した。</p>
+          <p class="news-bg"><span class="news-label">背景</span>トランプ政権が中核費3.5％と関連費1.5％の負担を求める中、日米間で今後の防衛費水準を巡る調整が続く見通しだ。</p>
         </article>
       </div>
 
@@ -449,15 +450,15 @@
         <span class="news-cat">AI・データテック</span>
 
         <article class="news-item">
-          <h2 class="news-headline">OpenAI、動画と音声を直接理解する「GPT-6.3 Astra」を発表</h2>
-          <p class="news-point"><span class="news-label">要点</span>音声や映像を変換せずそのまま処理でき、同料金のまま前世代の約3倍の利用枠で段階提供が始まる。</p>
-          <p class="news-bg"><span class="news-label">背景</span>従来の文字起こしや静止画抽出では拾えない声色や細かな動きを捉え、業務向けツールや開発支援の精度を引き上げる狙いがある。</p>
+          <h2 class="news-headline">世界半導体装置市場は2028年に2,790億ドル規模へ、Rapidusも試作公開</h2>
+          <p class="news-point"><span class="news-label">要点</span>SEMIの最新予測で半導体製造装置市場の拡大見通しが示され、Rapidusはチップレット試作品を初披露した。</p>
+          <p class="news-bg"><span class="news-label">背景</span>AI向け先端ロジックや広帯域メモリ投資が成長を牽引しており、後工程を含めた実用化競争が国内勢でも加速している。</p>
         </article>
 
         <article class="news-item">
-          <h2 class="news-headline">日立とSakana AIが戦略提携、国産AIで重要インフラを防衛</h2>
-          <p class="news-point"><span class="news-label">要点</span>Sakana AIのセキュリティ特化モデルと日立の制御システム知見を融合し、サイバー防御とソブリンAI基盤を共同開発する。</p>
-          <p class="news-bg"><span class="news-label">背景</span>電力網や工場など社会インフラへの脅威が増す中、機密データを安全に保てる国産AIと自動防御の需要が急速に高まっている。</p>
+          <h2 class="news-headline">OpenAI「GPT-6.3 Astra」、動画・音声の直接理解と長期自律稼働に対応</h2>
+          <p class="news-point"><span class="news-label">要点</span>映像と音声を変換せず処理できる最上位モデルが発表され、1日以上目標を遂行する持続モードも導入された。</p>
+          <p class="news-bg"><span class="news-label">背景</span>同料金で前世代の約3倍使える高速化により、単発の応答から業務全体を継続処理する自律型AIへの移行が進む。</p>
         </article>
       </div>
 
@@ -465,47 +466,49 @@
         <span class="news-cat">国内外の主要ニュース</span>
 
         <article class="news-item">
-          <h2 class="news-headline">米ロ首脳が電話会談、年末年始と正教クリスマスの一時停戦で一致</h2>
-          <p class="news-point"><span class="news-label">要点</span>年末年始と1月上旬の2回の一時停戦および計3,400人超の捕虜交換で一致し、ゼレンスキー大統領も支持を表明した。</p>
-          <p class="news-bg"><span class="news-label">背景</span>ロシア側の要請で行われた約45分の会談を契機に、一時停戦を永続的な和平交渉へつなげられるかが今後の焦点となる。</p>
+          <h2 class="news-headline">セルビア首都近郊の爆薬工場で大規模爆発、11人死亡・1,600人超負傷</h2>
+          <p class="news-point"><span class="news-label">要点</span>ベオグラード近郊の防衛産業・爆薬製造工場で連鎖爆発が起き、消防士を含む11人が死亡、1,600人以上が負傷した。</p>
+          <p class="news-bg"><span class="news-label">背景</span>周辺住宅地や電力インフラにも被害が拡大しており、当局は住民避難を促すとともに破壊工作の可能性も含め調査している。</p>
         </article>
 
         <article class="news-item">
-          <h2 class="news-headline">市川市動植物園のニホンザル「パンチくん」急死、海外でも追悼</h2>
-          <p class="news-point"><span class="news-label">要点</span>ぬいぐるみを抱く姿で世界的に親しまれたニホンザル「パンチくん」が11日に死亡し、ロイター通信も世界へ速報した。</p>
-          <p class="news-bg"><span class="news-label">背景</span>米ホワイトハウス公式SNSで取り上げられるなど海外での注目度が極めて高く、国内外で悼む声が広がっている。</p>
+          <h2 class="news-headline">高市首相、G20マイアミ・サミット出席へ13日午後に訪米出発</h2>
+          <p class="news-point"><span class="news-label">要点</span>高市首相は14〜15日のG20マイアミ・サミットに出席するため、13日午後に政府専用機で羽田を発つ予定だ。</p>
+          <p class="news-bg"><span class="news-label">背景</span>同会議に合わせた米中首脳会談に先立ち、トランプ米大統領との接触を通じて対中認識や安全保障協力を確認する狙いがある。</p>
         </article>
       </div>
     </section>
 
     <section class="card">
       <div class="section-title">💬 TODAY'S PHRASE</div>
-      <p class="lead">冷え込む日にそのまま使える、相手を気遣うひと言です。</p>
+      <p class="lead">休日の朝にも別れ際にも使える、相手の肩の力を抜くひとことです。</p>
 
       <div class="phrase-box">
-        <div class="phrase-en">Wrap up warm!</div>
-        <div class="phrase-ja">暖かくしてね！</div>
+        <div class="phrase-en">Take it easy.</div>
+        <div class="phrase-ja">無理しないでね。／ゆっくりしてね。</div>
       </div>
 
-      <p class="phrase-detail"><strong>使う場面：</strong>寒い朝に家族や同僚を見送るとき、チャットの締めに添えるとき。</p>
-      <p class="phrase-detail"><strong>ひとこと：</strong>wrap up はコートやマフラーで体を包むイメージ。Stay warm より少し親しみやすい表現です。</p>
+      <p class="phrase-detail"><strong>使う場面：</strong>休日に家族や友人に声をかけるとき、別れ際に相手をねぎらうとき。</p>
+      <p class="phrase-detail"><strong>ひとこと：</strong>直訳すると「気楽に受け止める」。休日のリラックスを願う場面にも、軽い「じゃあね」にも使える定番表現です。</p>
     </section>
 
     <section class="card">
       <div class="section-title">✨ TODAY'S SPARK</div>
-      <p class="lead">冬至を待たず、東京の夕方はいま季節の折り返し地点にいます。</p>
+      <p class="lead">12月13日の「正月事始め」は、脳の視界ノイズを減らす理にかなった習慣です。</p>
 
-      <p class="spark-body">1年で一番早く日が暮れるのは冬至（12月22日ごろ）だと思われがちですが、実は東京の日の入りが最も早いのは12月上旬から今ごろにかけてです。今日の日の入りは16時28分。すでに「夕方の底」にあり、冬至を待たずにこれから少しずつ明るさが戻っていきます。この不思議なズレを生むのが、地球の公転軌道がわずかな楕円であることと地軸の傾きによる「均時差」です。太陽が真南に来る時刻が12月は毎日少しずつ遅れるため、日の出が遅くなる一方で、夕暮れはひと足先に春へ向かい始めているのです。</p>
+      <p class="spark-body">12月13日は、江戸時代から年神様を迎える準備を始める「正月事始め（すす払い）」の日です。かつては江戸城でもこの日に大掃除を行い、年の瀬へ気持ちを切り替えていました。実はこの習慣、脳の仕組みから見ても理にかなっています。視界にモノが散らばっていると、脳は意識していなくてもそれらを処理し続け、気づかぬうちに疲れがたまります。逆に、目の前の小さなスペースを少し整えるだけで視覚のノイズが減り、頭の中まで驚くほどすっきりするのです。曇りや雨の日曜日は、室内で小さな区切りをつくるのに絶好の日和。新しい年への助走を、気負わず心地よく始めてみませんか。</p>
 
-      <p class="spark-action">今日の小さな楽しみ：16時半ごろに一度だけ空を見上げて、「もうすぐ夕方が伸び始める」と季節の折り返しを感じてみてください。</p>
+      <p class="spark-action">今日の小さな楽しみ：机の角や財布の中など、手のひらサイズの一か所だけ3分で整えて、視界が軽くなる感覚を味わってみてください。</p>
     </section>
 
     <footer>
       出典：
-      <a href="https://tenki.jp/forecast/3/16/4410/13101/3hours.html" target="_blank" rel="noopener">tenki.jp（千代田区 3時間天気）</a>
-      <a href="https://tenki.jp/bousai/warn/3/16/1310100/" target="_blank" rel="noopener">tenki.jp（千代田区 警報・注意報）</a>
+      <a href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener">気象庁（警報・注意報）</a>
+      <a href="https://weathernews.jp/onebox/tenki/tokyo/13101/" target="_blank" rel="noopener">ウェザーニュース（千代田区）</a>
+      <a href="https://www.timeanddate.com/weather/japan/tokyo/hourly" target="_blank" rel="noopener">timeanddate（東京・時間別気象）</a>
+      <a href="https://www.city.yokosuka.kanagawa.jp/" target="_blank" rel="noopener">横須賀市</a>
       <a href="https://www.mod.go.jp/j/press/" target="_blank" rel="noopener">防衛省・自衛隊</a>
-      <a href="https://www.itmedia.co.jp/aiplus/" target="_blank" rel="noopener">ITmedia AI＋</a>
+      <a href="https://www.itmedia.co.jp/aiplus/" target="_blank" rel="noopener">ITmedia AI＋ / EE Times Japan</a>
       <a href="https://www3.nhk.or.jp/news/" target="_blank" rel="noopener">NHK NEWS WEB</a>
       <a href="https://jp.reuters.com/" target="_blank" rel="noopener">ロイター日本語版</a>
     </footer>
