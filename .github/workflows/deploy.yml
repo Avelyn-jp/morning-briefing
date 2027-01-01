@@ -82,7 +82,8 @@ jobs:
           fi
           curl -fsS \
             -H "Title: Morning Briefing ${TODAY_DOT}" \
-            -H "Click: ${PAGE_URL}" \
+            -H "Click: morningbriefing://open" \
+            -H "Actions: view, Web版を開く, ${PAGE_URL}" \
             -H "Tags: sunrise" \
             --data-binary "${BODY}" \
             "https://ntfy.sh/${NTFY_TOPIC}"
