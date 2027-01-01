@@ -37,10 +37,10 @@ jobs:
 
       - name: Generate briefing.json & history.json
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.MB }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
-            echo "GEMINI_API_KEY secret is not set."
+            echo "GEMINI_API_KEY (or MB) secret is not set."
             exit 1
           fi
           node generate-briefing.mjs
