@@ -1,12 +1,20 @@
-name: Deploy Morning Briefing & Notify
+name: Daily Morning Briefing & Deploy
 
 on:
+  schedule:
+    # 20:40 UTC = 05:40 JST every morning (GitHub Actions cron lands ~05:42-05:55 JST)
+    - cron: '40 20 * * *'
   push:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      generate:
+        description: 'Run Gemini daily generation before deploying'
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -15,14 +23,58 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  generate:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generate != false)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate briefing.json & history.json
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY secret is not set."
+            exit 1
+          fi
+          node generate-briefing.mjs
+
+      - name: Build & validate index.html
+        run: |
+          node build.mjs
+          node --test test.mjs
+
+      - name: Commit & push daily briefing
+        run: |
+          TODAY_DOT=$(jq -r '.date' briefing.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add briefing.json index.html history.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "briefing ${TODAY_DOT}"
+          git push origin main
+
   deploy:
+    needs: [generate]
+    if: always() && (needs.generate.result == 'success' || needs.generate.result == 'skipped')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout latest main
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Stage public files only
         run: |
@@ -83,7 +135,7 @@ jobs:
           curl -fsS \
             -H "Title: Morning Briefing ${TODAY_DOT}" \
             -H "Click: morningbriefing://open" \
-            -H "Actions: view, Web版を開く, ${PAGE_URL}" \
+            -H "Actions: view, Open Web, ${PAGE_URL}" \
             -H "Tags: sunrise" \
             --data-binary "${BODY}" \
             "https://ntfy.sh/${NTFY_TOPIC}"

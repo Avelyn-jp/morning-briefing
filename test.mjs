@@ -193,3 +193,63 @@ test('fetch-weather.mjs computes outfit, rainGear, and warnings accurately', asy
     'なし'
   );
 });
+
+test('generate-briefing.mjs validates constraints and merges grounded citations safely', async () => {
+  const { extractModelText, extractCitations, validateGenerated, buildBriefingPayload } = await import('./generate-briefing.mjs');
+
+  const fakeInteraction = {
+    steps: [
+      { type: 'google_search_call', arguments: { queries: ['NHK ニュース'] } },
+      {
+        type: 'model_output',
+        content: [{
+          type: 'text',
+          text: '{"ok":true}',
+          annotations: [
+            { type: 'url_citation', title: 'NHK', url: 'https://www3.nhk.or.jp/' },
+            { type: 'url_citation', title: 'bad', url: 'javascript:alert(1)' },
+          ],
+        }],
+      },
+    ],
+  };
+  assert.equal(extractModelText(fakeInteraction), '{"ok":true}');
+  assert.deepEqual(extractCitations(fakeInteraction), [{ label: 'NHK', url: 'https://www3.nhk.or.jp/' }]);
+
+  const hist = { phrases: ['Old phrase'], sparks: ['Old spark'] };
+  const bad = {
+    weatherLead: '傘は不要です。',
+    news: { lead: 'x', groups: [] },
+    phrase: { en: 'Old phrase', ja: 'x', lead: 'x', scene: 'x', note: 'x' },
+    spark: { topic: 'Old spark', lead: 'x', body: '短すぎ', action: 'x' },
+  };
+  const errs = validateGenerated(bad, hist);
+  assert.ok(errs.length >= 4, `expected >=4 validation errors, got ${errs.length}`);
+
+  const good = {
+    weatherLead: '晴れて穏やかな一日になります。',
+    news: {
+      lead: '今日の焦点です。',
+      groups: [
+        { category: '防衛・自衛隊・国内防衛産業', slug: 'defense', items: [{ headline: 'a', point: 'b', background: 'c' }] },
+        { category: 'AI・データテック', slug: 'ai', items: [{ headline: 'a', point: 'b', background: 'c' }] },
+        { category: '国内外の主要ニュース', slug: 'world', items: [{ headline: 'a', point: 'b', background: 'c' }] },
+      ],
+    },
+    phrase: { en: 'Brand new!', ja: '新しい！', lead: 'l', scene: 's', note: 'n' },
+    spark: { topic: 'New topic', lead: 'l', body: 'あ'.repeat(240), action: '空を見る' },
+    sources: [{ label: 'evil', url: 'javascript:alert(1)' }],
+  };
+  assert.deepEqual(validateGenerated(good, hist), []);
+
+  const payload = buildBriefingPayload({
+    date: '2027.01.02',
+    day: 'Sat',
+    updatedAt: '2027-01-02T05:45:00+09:00',
+    weather: { location: '市ヶ谷・千代田区', mood: 'sunny', slots: [], outfit: '長袖＋コート', outfitNote: null, rainGear: null, warning: 'なし' },
+    gen: good,
+    citations: [{ label: 'NHK', url: 'https://www3.nhk.or.jp/' }],
+  });
+  assert.equal(payload.sources.length, 3);
+  assert.ok(payload.sources.every((s) => /^https:\/\//.test(s.url)));
+});
