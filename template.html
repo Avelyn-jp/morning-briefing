@@ -53,7 +53,7 @@
     .brand{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:12.5px;line-height:1;letter-spacing:.10em;color:var(--tx)}
     .brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;width:16px;height:16px;flex-shrink:0}
     .brand-grid i{display:block;border-radius:2px;border:1px solid #111111}
-    .date,.date-day,.lead,.weather-table thead th,.val-yellow,.val-red,.val-blue,.meta-label,.meta-value,.news-cat,.news-headline,.news-label,.spark-action-tag,.tmr-tag{font-weight:800}
+    .date,.date-day,.lead,.weather-table thead th,.val-yellow,.val-red,.val-blue,.meta-label,.meta-value,.news-cat,.news-headline,.news-label,.tmr-tag{font-weight:800}
     .date{font-size:14.5px;line-height:1;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:6px}
     .date-day{font-size:11px;line-height:1;padding:4px 7px;border-radius:6px;background:var(--sf2);border:1.5px solid var(--bd);color:var(--tx)}
     .date-day.is-sat{background:var(--bl);color:#fff;border-color:#111}.date-day.is-sun{background:var(--or);color:#fff;border-color:#111}
@@ -81,8 +81,8 @@
     .meta-ico{width:26px;height:26px;border-radius:6px;border:1.5px solid #111111;background:var(--yl);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:#111111}
     .meta-ico svg{width:15px;height:15px}
     .meta-row.is-alert .meta-ico{background:var(--or);color:#ffffff}
-    .meta-body{display:grid;grid-template-columns:32px 1fr;align-items:baseline;gap:0 6px;min-width:0;flex:1}
-    .meta-label{font-size:11px;line-height:1.4;color:var(--txm)}
+    .meta-body{display:grid;grid-template-columns:32px 1fr;align-items:center;gap:0 6px;min-width:0;flex:1}
+    .meta-label{font-size:11px;line-height:1;color:var(--txm);display:inline-flex;align-items:center}
     .meta-value{font-size:13px;line-height:1.45;overflow-wrap:anywhere}.meta-row.is-alert .meta-value{color:var(--alt)}
     .meta-note{font-weight:600;font-size:11.5px;color:var(--txm);margin-left:2px;white-space:nowrap;display:inline-block}
     /* Tomorrow bonus strip */
@@ -107,27 +107,16 @@
     .news-bg{font-size:12.5px;color:var(--txm);background:var(--sf2);border:1px solid var(--bdl);border-radius:8px;padding:8px 10px;margin-top:7px;line-height:1.58}
     .news-label{display:inline-block;font-size:10.5px;line-height:1.25;padding:1px 5px;border-radius:4px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);margin-right:6px;vertical-align:1px}
     /* Phrase */
-    .phrase-hero{background:#111111;color:#FFFFFF;border:2px solid #111111;border-radius:10px;padding:16px 15px 14px;margin-bottom:12px}
+    .phrase-hero{background:#111111;color:#FFFFFF;border:2px solid #111111;border-radius:10px;padding:16px 15px;margin-bottom:12px}
     @media (prefers-color-scheme:dark){.phrase-hero{background:#09090B;border-color:var(--bd)}}
     .phrase-en{font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;font-weight:900;font-size:23px;line-height:1.22;letter-spacing:-.02em}
     .phrase-ja{font-weight:800;font-size:14px;line-height:1.4;color:var(--yl);margin-top:6px}
-    .phrase-actions{display:flex;gap:8px;margin-top:14px}
-    .pill-btn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #FFFFFF;background:transparent;color:#FFFFFF;font-family:inherit;font-weight:800;font-size:12px;line-height:1;padding:8px 14px;border-radius:7px;cursor:pointer;min-height:36px;transition:transform .12s}
-    .pill-btn.primary{background:var(--yl);color:#111111;border-color:var(--yl)}
-    .pill-btn:active{transform:scale(.96)}.pill-btn.speaking{background:var(--gr);color:#111111;border-color:var(--gr)}
     .phrase-detail{font-size:13px;color:var(--tx2);background:var(--sf2);border:1px solid var(--bdl);border-radius:8px;padding:9px 11px;line-height:1.6}
     .phrase-detail strong{color:var(--tx)}
     /* Spark */
     .spark-sticker{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:6px;background:var(--bl);border:1.5px solid #111111;display:flex;align-items:center;justify-content:center;pointer-events:none}
     .spark-sticker svg{width:22px;height:22px}
     .spark-body{font-size:13.8px;line-height:1.8}
-    .spark-action{margin-top:14px;padding:12px;border-radius:8px;background:var(--sf2);border:1.5px solid var(--bd);display:flex;align-items:flex-start;gap:10px;font-family:inherit;font-weight:700;font-size:13px;line-height:1.5;color:var(--tx);cursor:pointer;width:100%;text-align:left;transition:transform .12s,background .15s}
-    .spark-action:active{transform:scale(.985)}
-    .spark-check{width:22px;height:22px;border-radius:5px;border:2px solid var(--bd);background:var(--sf);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:transparent;font-size:13px;font-weight:900}
-    .spark-action.is-done{background:var(--gr);color:#111111;border-color:#111111}
-    .spark-action.is-done .spark-check{background:#111111;color:#FFFFFF;border-color:#111111}
-    .spark-action.is-done .spark-action-tag{color:#111111}
-    .spark-action-tag{display:block;font-size:10.5px;line-height:1.2;color:var(--or);letter-spacing:.04em;margin-bottom:3px}
     footer{padding:2px 4px 0;font-size:11px;color:var(--txm);line-height:1.75}
     footer a{color:var(--txm);text-decoration:underline;text-underline-offset:2px;margin-right:10px;white-space:nowrap;display:inline-block}
     .pwa-hint{margin-top:10px;padding:9px 11px;border-radius:8px;background:var(--sf2);border:1.5px solid var(--bd);color:var(--tx);font-size:11.5px;font-weight:700;display:none;align-items:center;justify-content:space-between;gap:8px}
@@ -170,19 +159,6 @@
         const i=slot===null?-1:[6,9,12,15,18,21,0].indexOf(slot);
         if(i>=0)t.querySelectorAll('tr').forEach(tr=>{if(tr.children[i+1])tr.children[i+1].classList.add('is-now')});
       };
-      const wire=dk=>{
-        const sb=$('speakBtn'),pe=$('phraseEn'),cb=$('copyBtn'),sp=$('sparkAction');
-        if(sb&&pe){
-          if(!('speechSynthesis' in window))sb.style.display='none';
-          else sb.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(pe.textContent.trim());u.lang='en-US';u.rate=.92;sb.classList.add('speaking');u.onend=u.onerror=()=>sb.classList.remove('speaking');speechSynthesis.speak(u)}catch{}};
-        }
-        if(cb&&pe)cb.onclick=()=>navigator.clipboard?.writeText(pe.textContent.trim()).then(()=>{cb.textContent='コピー済み ✓';setTimeout(()=>cb.textContent='コピー',1500)}).catch(()=>{});
-        if(sp){
-          const k='mb-sp-'+dk;let dn=0;try{dn=localStorage.getItem(k)==='1'}catch{}
-          const ap=()=>{sp.classList.toggle('is-done',!!dn);sp.setAttribute('aria-pressed',dn?'true':'false');const t=sp.querySelector('.spark-action-tag');if(t)t.textContent=dn?'今日の小さな楽しみ ・ クリア！':'今日の小さな楽しみ（タップでチェック）'};
-          ap();sp.onclick=()=>{dn=!dn;try{localStorage.setItem(k,dn?'1':'0')}catch{}ap();if(dn)toast('★ いい一日になりますように！',1800)};
-        }
-      };
       const wxId=(k,h)=>k==='sunny'?(h===18||h===21||h===0?'wx-moon':'wx-sun'):k==='partly-cloudy'?'wx-pc':k==='rain'?'wx-rain':k==='snow'?'wx-snow':'wx-cloud';
       const num=v=>v==null||v===''||v==='—'?NaN:Number(v);
       const cls=(v,lo,hi)=>{const n=num(v);return Number.isNaN(n)?'':n<=lo?'val-blue':n>=hi?'val-red':''};
@@ -193,7 +169,7 @@
         if(!t||!t.date)return'';
         const pc=clsW(t.maxPop,50,70),wc=clsW(t.maxWind,5,10);
         const sub=[t.outfit?`服装目安：${t.outfit}`:'',t.rainGear?`雨具：${t.rainGear}`:''].filter(Boolean).join(' ／ ');
-        return`<div class="tmr-box"><div class="tmr-top"><span class="tmr-tag">おまけ・明日</span><span class="tmr-date">${esc(t.date)} ${esc(t.day||'')}</span><span class="tmr-wx"><svg aria-hidden="true"><use href="#${wxId(t.icon,12)}"/></svg>${esc(t.label||'')}</span></div><div class="tmr-nums"><span class="tmr-chip">${esc(fm(t.tempMin,1))}〜${esc(fm(t.tempMax,1))}℃</span><span class="tmr-chip${pc?' '+pc:''}">降水${esc(fm(t.maxPop))}%</span><span class="tmr-chip${wc?' '+wc:''}">風${esc(fm(t.maxWind))}m</span></div>${sub?`<div class="tmr-sub">${esc(sub)}</div>`:''}</div>`;
+        return`<div class="tmr-box"><div class="tmr-top"><span class="tmr-tag">明日の天気</span><span class="tmr-date">${esc(t.date)} ${esc(t.day||'')}</span><span class="tmr-wx"><svg aria-hidden="true"><use href="#${wxId(t.icon,12)}"/></svg>${esc(t.label||'')}</span></div><div class="tmr-nums"><span class="tmr-chip">${esc(fm(t.tempMin,1))}〜${esc(fm(t.tempMax,1))}℃</span><span class="tmr-chip${pc?' '+pc:''}">降水${esc(fm(t.maxPop))}%</span><span class="tmr-chip${wc?' '+wc:''}">風${esc(fm(t.maxWind))}m</span></div>${sub?`<div class="tmr-sub">${esc(sub)}</div>`:''}</div>`;
       };
       const b=window.__MB||{e:{date:'',updatedAt:''},nf:false};
       const hydrate=d=>{
@@ -221,9 +197,9 @@
         $('phLead').textContent=d.phrase.lead;$('phraseEn').textContent=d.phrase.en;$('phJa').textContent=d.phrase.ja;
         $('phScene').innerHTML=`<strong>使う場面：</strong>${esc(d.phrase.scene)}`;
         $('phNote').innerHTML=`<strong>ひとこと：</strong>${esc(d.phrase.note)}`;
-        $('spLead').textContent=d.spark.lead;$('spBody').textContent=d.spark.body;$('spActText').textContent=d.spark.action;
+        $('spLead').textContent=d.spark.lead;$('spBody').textContent=d.spark.body;
         $('srcLinks').innerHTML='出典：'+(d.sources||[]).map(s=>`<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('');
-        hiNow(d.date);wire(d.date);upBar();
+        hiNow(d.date);upBar();
       };
       const applyFresh=(res,showOffline)=>{
         if(!res||!res.d||!res.d.date){if(!navigator.onLine&&showOffline)toast('オフライン表示（保存済み）',2200);else if(pill)pill.classList.remove('show');return}
@@ -232,7 +208,7 @@
         else if(res.cached&&showOffline)toast('オフライン表示（保存済み）',2200);
         else if(pill)pill.classList.remove('show');
       };
-      hiNow(b.e.date);wire(b.e.date);
+      hiNow(b.e.date);
       if(b.nf)toast('最新を取得中…',0);
       window.__MBF?.then(r=>applyFresh(r,true));
       let lastSync=Date.now();

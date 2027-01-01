@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mb-shell-v4';
+const CACHE_NAME = 'mb-shell-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',

@@ -101,9 +101,10 @@ test('index.html dynamically matches briefing.json and meets performance & PWA b
   assert.match(html, /TODAY'S SPARK/);
 
   if (data.weather.tomorrow) {
-    assert.match(html, /おまけ・明日/);
+    assert.match(html, /明日の天気/);
     assert.match(html, new RegExp(data.weather.tomorrow.date.replace('/', '\\/')));
   }
+  assert.doesNotMatch(html, /speakBtn|copyBtn|sparkAction/);
 
   const visibleHtml = html.replace(/<script>[\s\S]*?<\/script>/g, '');
   if (!data.weather.rainGear) {
