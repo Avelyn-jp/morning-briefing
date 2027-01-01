@@ -24,13 +24,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Stage public files only
+        run: |
+          mkdir -p _site
+          for f in index.html briefing.json sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png; do
+            [ -f "$f" ] && cp "$f" _site/
+          done
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
@@ -45,12 +52,37 @@ jobs:
             echo "NTFY_TOPIC secret is not set; skipping notification."
             exit 0
           fi
-          TODAY_COMPACT=$(TZ=Asia/Tokyo date +%Y%m%d)
           TODAY_DOT=$(TZ=Asia/Tokyo date +%Y.%m.%d)
+          if [ -f briefing.json ] && command -v jq >/dev/null 2>&1; then
+            CARD_DATE=$(jq -r '.date // empty' briefing.json)
+            [ -n "$CARD_DATE" ] && TODAY_DOT="$CARD_DATE"
+          fi
+          TODAY_COMPACT="${TODAY_DOT//./}"
           PAGE_URL="https://avelyn-jp.github.io/morning-briefing/?v=${TODAY_COMPACT}-${GITHUB_RUN_NUMBER}"
+          BODY="今日の朝会カードを公開しました（タップで開く）"
+          NL=$'\n'
+          if [ -f briefing.json ] && command -v jq >/dev/null 2>&1; then
+            OUTFIT=$(jq -r '.weather.outfit // empty' briefing.json)
+            WARN=$(jq -r '.weather.warning // empty' briefing.json)
+            RAIN=$(jq -r '.weather.rainGear // empty' briefing.json)
+            LEAD=$(jq -r '.weather.lead // empty' briefing.json)
+            PARTS=""
+            [ -n "$OUTFIT" ] && PARTS="服装:${OUTFIT}"
+            [ -n "$RAIN" ] && PARTS="${PARTS:+${PARTS} / }雨具:${RAIN}"
+            if [ -n "$WARN" ] && [ "$WARN" != "なし" ]; then
+              PARTS="${PARTS:+${PARTS} / }警報:${WARN}"
+            fi
+            if [ -n "$PARTS" ] && [ -n "$LEAD" ]; then
+              BODY="${PARTS}${NL}${LEAD}"
+            elif [ -n "$PARTS" ]; then
+              BODY="${PARTS}"
+            elif [ -n "$LEAD" ]; then
+              BODY="${LEAD}"
+            fi
+          fi
           curl -fsS \
             -H "Title: Morning Briefing ${TODAY_DOT}" \
             -H "Click: ${PAGE_URL}" \
             -H "Tags: sunrise" \
-            -d "今日の朝会カードを公開しました（タップで開く）" \
+            --data-binary "${BODY}" \
             "https://ntfy.sh/${NTFY_TOPIC}"
