@@ -139,8 +139,7 @@ export function renderInnerHtml(d) {
     `<section class="card"><div class="sec-head"><span class="sec-tile tile-gr" aria-hidden="true">”</span><div class="section-title">TODAY'S PHRASE</div></div><p class="lead" id="phLead">${esc(d.phrase.lead)}</p>`,
     `<div class="phrase-hero"><div class="phrase-en" id="phraseEn">${esc(d.phrase.en)}</div><div class="phrase-ja" id="phJa">${esc(d.phrase.ja)}</div></div>`,
     `<div class="phrase-grid"><p class="phrase-detail" id="phScene"><strong>使う場面：</strong>${esc(d.phrase.scene)}</p><p class="phrase-detail" id="phNote"><strong>ひとこと：</strong>${esc(d.phrase.note)}</p></div></section>`,
-    `<section class="card"><div class="spark-sticker" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" fill="#FFC700" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg></div>`,
-    `<div class="sec-head"><span class="sec-tile tile-or" aria-hidden="true">★</span><div class="section-title">TODAY'S SPARK</div></div><p class="lead" id="spLead">${esc(d.spark.lead)}</p><p class="spark-body" id="spBody">${esc(d.spark.body)}</p></section>`,
+    `<section class="card"><div class="sec-head"><span class="sec-tile tile-or" aria-hidden="true">★</span><div class="section-title">TODAY'S SPARK</div><span class="spark-sticker" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" fill="#FFC700" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg></span></div><p class="lead" id="spLead">${esc(d.spark.lead)}</p><p class="spark-body" id="spBody">${esc(d.spark.body)}</p></section>`,
     `<footer><div id="srcLinks">出典：${sourcesHtml}</div><div class="pwa-hint" id="pwaHint"><span>ホーム画面に追加すると次回から一瞬で開きます</span><button type="button" id="pwaInstallBtn">追加</button></div></footer>`,
   ].join('');
 }
