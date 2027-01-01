@@ -163,3 +163,33 @@ test('build.mjs thresholds, rainGear, XSS escaping, and URL sanitization work cl
   assert.doesNotMatch(out, /<\/script><script>alert\(1\)/);
   assert.match(out, /\\u003c\/script>/);
 });
+
+test('fetch-weather.mjs computes outfit, rainGear, and warnings accurately', async () => {
+  const { computeOutfit, computeRainGear, parseTenkiWarn } = await import('./fetch-weather.mjs');
+
+  assert.deepEqual(computeOutfit([
+    { hour: 6, icon: 'sunny', temp: 5.8, wind: 1 },
+    { hour: 9, icon: 'sunny', temp: 9.0, wind: 1 },
+    { hour: 12, icon: 'sunny', temp: 15.8, wind: 4 },
+    { hour: 18, icon: 'sunny', temp: 5.1, wind: 6 },
+    { hour: 21, icon: 'sunny', temp: 3.5, wind: 5 },
+  ]), { outfit: '長袖＋コート＋マフラー・手袋', outfitNote: '脱ぎ着しやすく' });
+
+  assert.deepEqual(computeOutfit([
+    { hour: 6, icon: 'sunny', temp: 20.0, wind: 2 },
+    { hour: 12, icon: 'sunny', temp: 27.0, wind: 3 },
+  ]), { outfit: '半袖', outfitNote: null });
+
+  assert.equal(computeRainGear([{ hour: 15, rainMm: 0.4 }]), null);
+  assert.equal(computeRainGear([{ hour: 18, rainMm: 1.2 }, { hour: 21, rainMm: 2.0 }]), '折りたたみ傘（夜）');
+  assert.equal(computeRainGear([{ hour: 9, rainMm: 4.0 }]), '長傘（朝）');
+
+  assert.equal(
+    parseTenkiWarn('<table class="warn-list-table"><tr><td><p class="warn-kind-entries"><span class="warn-lv2">強風注意報</span><span class="warn-lv2">雷注意報</span></p></td></tr></table>'),
+    '強風注意報・雷注意報'
+  );
+  assert.equal(
+    parseTenkiWarn('<table class="warn-list-table"><tr><td><p class="not-announced">発表なし</p></td></tr></table>'),
+    'なし'
+  );
+});
