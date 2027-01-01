@@ -1,4 +1,4 @@
-// Fetches Chiyoda (Ichigaya) 3-hour forecast and warnings from tenki.jp,
+// Fetches Chiyoda (Ichigaya) today & tomorrow 3-hour forecast and warnings from tenki.jp,
 // computes outfit/outfitNote/rainGear/mood per Morning Briefing rules, and prints JSON.
 
 const URL_3H = 'https://tenki.jp/forecast/3/16/4410/13101/3hours.html';
@@ -75,8 +75,7 @@ export function computeRainGear(slots) {
 function extractCells(tableHtml, trClass) {
   const m = tableHtml.match(new RegExp(`<tr[^>]*class="[^"]*\\b${trClass}\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/tr>`, 'i'));
   if (!m) return [];
-  const tds = [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((x) => x[1]);
-  return tds;
+  return [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((x) => x[1]);
 }
 
 function cleanText(html) {
@@ -88,9 +87,9 @@ function parseNum(s) {
   return m ? Number(m[0]) : null;
 }
 
-export function parseTenki3h(html) {
-  const start = html.indexOf('id="forecast-point-3h-today"');
-  if (start < 0) throw new Error('forecast-point-3h-today table not found');
+function parseSlotsFromTable(html, tableId) {
+  const start = html.indexOf(`id="${tableId}"`);
+  if (start < 0) return null;
   const end = html.indexOf('</table>', start);
   const tbl = html.slice(start, end + 8);
 
@@ -101,7 +100,6 @@ export function parseTenki3h(html) {
   const rainCells = extractCells(tbl, 'precipitation');
   const windCells = extractCells(tbl, 'wind-speed');
 
-  // tenki.jp columns are typically: 03, 06, 09, 12, 15, 18, 21, 24 (0)
   const targetHours = [6, 9, 12, 15, 18, 21, 0];
   const byHour = new Map();
   for (let i = 0; i < hourCells.length; i++) {
@@ -126,9 +124,53 @@ export function parseTenki3h(html) {
     });
   }
 
-  const slots = targetHours.map((h) => byHour.get(h) || {
+  return targetHours.map((h) => byHour.get(h) || {
     hour: h, icon: 'cloudy', label: '—', temp: null, pop: null, wind: null, rainMm: 0,
   });
+}
+
+function summarizeTomorrowLabel(slots) {
+  const daySlots = slots.filter((s) => [6, 9, 12, 15, 18].includes(s.hour));
+  const src = daySlots.length ? daySlots : slots;
+  const hasSnow = src.some((s) => s.icon === 'snow');
+  const hasRain = src.some((s) => s.icon === 'rain');
+  const hasSun = src.some((s) => s.icon === 'sunny');
+  const hasCloud = src.some((s) => s.icon === 'cloudy' || s.icon === 'partly-cloudy');
+  if (hasSnow) return { icon: 'snow', label: '雪' };
+  if (hasRain && hasSun) return { icon: 'rain', label: '晴れ時々雨' };
+  if (hasRain) return { icon: 'rain', label: '雨' };
+  if (hasSun && hasCloud) return { icon: 'partly-cloudy', label: '晴れ時々曇り' };
+  if (hasSun) return { icon: 'sunny', label: '晴れ' };
+  return { icon: 'cloudy', label: '曇り' };
+}
+
+export function parseTenkiTomorrow(html, baseEpochMs = Date.now()) {
+  const slots = parseSlotsFromTable(html, 'forecast-point-3h-tomorrow');
+  if (!slots) return null;
+  const temps = slots.map((s) => s.temp).filter((v) => v != null);
+  const pops = slots.map((s) => s.pop).filter((v) => v != null);
+  const winds = slots.map((s) => s.wind).filter((v) => v != null);
+  const tmr = new Date(baseEpochMs + (9 + 24) * 3600000);
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const { icon, label } = summarizeTomorrowLabel(slots);
+  const { outfit } = computeOutfit(slots);
+  return {
+    date: `${tmr.getUTCMonth() + 1}/${tmr.getUTCDate()}`,
+    day: days[tmr.getUTCDay()],
+    icon,
+    label,
+    tempMin: temps.length ? Math.min(...temps) : null,
+    tempMax: temps.length ? Math.max(...temps) : null,
+    maxPop: pops.length ? Math.max(...pops) : null,
+    maxWind: winds.length ? Math.max(...winds) : null,
+    outfit,
+    rainGear: computeRainGear(slots),
+  };
+}
+
+export function parseTenki3h(html, baseEpochMs = Date.now()) {
+  const slots = parseSlotsFromTable(html, 'forecast-point-3h-today');
+  if (!slots) throw new Error('forecast-point-3h-today table not found');
   const { outfit, outfitNote } = computeOutfit(slots);
   return {
     location: '市ヶ谷・千代田区',
@@ -137,6 +179,7 @@ export function parseTenki3h(html) {
     outfit,
     outfitNote,
     rainGear: computeRainGear(slots),
+    tomorrow: parseTenkiTomorrow(html, baseEpochMs),
   };
 }
 

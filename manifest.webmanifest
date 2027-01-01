@@ -1,14 +1,14 @@
 {
   "name": "Morning Briefing",
   "short_name": "朝会カード",
-  "description": "毎朝一瞬で開く天気・ニュース・英語フレーズ・ひらめきの朝会カード",
+  "description": "毎朝一瞬で開く天気・明日の予報・ニュース・英語フレーズ・ひらめきの朝会カード",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0e1526",
-  "theme_color": "#faf6f0",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "./icon-192.png",

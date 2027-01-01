@@ -18,7 +18,19 @@
     "outfit": "長袖＋コート＋マフラー・手袋",
     "outfitNote": "脱ぎ着しやすく",
     "rainGear": null,
-    "warning": "強風注意報・雷注意報"
+    "warning": "強風注意報・雷注意報",
+    "tomorrow": {
+      "date": "1/2",
+      "day": "Sat",
+      "icon": "sunny",
+      "label": "晴れ",
+      "tempMin": 0.4,
+      "tempMax": 9.8,
+      "maxPop": 10,
+      "maxWind": 3,
+      "outfit": "長袖＋コート＋マフラー・手袋",
+      "rainGear": null
+    }
   },
   "news": {
     "lead": "陸自事件の違法発砲疑惑、AI学習効果の検証、年始の大雪警戒と停戦入りが焦点です。",

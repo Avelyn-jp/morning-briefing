@@ -100,6 +100,11 @@ test('index.html dynamically matches briefing.json and meets performance & PWA b
   assert.match(html, /TODAY'S PHRASE/);
   assert.match(html, /TODAY'S SPARK/);
 
+  if (data.weather.tomorrow) {
+    assert.match(html, /おまけ・明日/);
+    assert.match(html, new RegExp(data.weather.tomorrow.date.replace('/', '\\/')));
+  }
+
   const visibleHtml = html.replace(/<script>[\s\S]*?<\/script>/g, '');
   if (!data.weather.rainGear) {
     assert.doesNotMatch(visibleHtml, /雨具/);
@@ -164,8 +169,8 @@ test('build.mjs thresholds, rainGear, XSS escaping, and URL sanitization work cl
   assert.match(out, /\\u003c\/script>/);
 });
 
-test('fetch-weather.mjs computes outfit, rainGear, and warnings accurately', async () => {
-  const { computeOutfit, computeRainGear, parseTenkiWarn } = await import('./fetch-weather.mjs');
+test('fetch-weather.mjs computes outfit, rainGear, tomorrow, and warnings accurately', async () => {
+  const { computeOutfit, computeRainGear, parseTenkiWarn, parseTenkiTomorrow } = await import('./fetch-weather.mjs');
 
   assert.deepEqual(computeOutfit([
     { hour: 6, icon: 'sunny', temp: 5.8, wind: 1 },
@@ -192,6 +197,27 @@ test('fetch-weather.mjs computes outfit, rainGear, and warnings accurately', asy
     parseTenkiWarn('<table class="warn-list-table"><tr><td><p class="not-announced">発表なし</p></td></tr></table>'),
     'なし'
   );
+
+  const fakeTomorrowHtml = `
+    <table id="forecast-point-3h-tomorrow">
+      <tr class="hour"><td>06</td><td>09</td><td>12</td><td>15</td></tr>
+      <tr class="weather"><td><p>晴れ</p></td><td><p>曇り</p></td><td><p>小雨</p></td><td><p>曇り</p></td></tr>
+      <tr class="temperature"><td><span>2.5</span></td><td><span>8.0</span></td><td><span>11.2</span></td><td><span>5.0</span></td></tr>
+      <tr class="prob-precip"><td><span>10</span></td><td><span>30</span></td><td><span>60</span></td><td><span>20</span></td></tr>
+      <tr class="precipitation"><td><span>0</span></td><td><span>0</span></td><td><span>2</span></td><td><span>0</span></td></tr>
+      <tr class="wind-speed"><td><span>2</span></td><td><span>4</span></td><td><span>6</span></td><td><span>3</span></td></tr>
+    </table>`;
+  const tmr = parseTenkiTomorrow(fakeTomorrowHtml, Date.UTC(2027, 0, 1, 0, 0, 0));
+  assert.ok(tmr, 'parseTenkiTomorrow should parse valid tomorrow table');
+  assert.equal(tmr.date, '1/2');
+  assert.equal(tmr.day, 'Sat');
+  assert.equal(tmr.icon, 'rain');
+  assert.equal(tmr.tempMin, 2.5);
+  assert.equal(tmr.tempMax, 11.2);
+  assert.equal(tmr.maxPop, 60);
+  assert.equal(tmr.maxWind, 6);
+  assert.ok(tmr.rainGear, 'tomorrow rain >= 1mm should set rainGear');
+  assert.equal(parseTenkiTomorrow('<html>no table</html>', Date.UTC(2027, 0, 1)), null);
 });
 
 test('generate-briefing.mjs validates constraints and merges grounded citations safely', async () => {

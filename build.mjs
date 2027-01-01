@@ -74,6 +74,23 @@ function compactJs(js) {
     .join('\n');
 }
 
+function renderTomorrowHtml(t) {
+  if (!t || !t.date) return '';
+  const pc = classifyPop(t.maxPop);
+  const wc = classifyWind(t.maxWind);
+  const sub = [
+    t.outfit ? `服装目安：${t.outfit}` : '',
+    t.rainGear ? `雨具：${t.rainGear}` : '',
+  ].filter(Boolean).join(' ／ ');
+  return `<div class="tmr-box"><div class="tmr-top"><span class="tmr-tag">おまけ・明日</span>` +
+    `<span class="tmr-date">${esc(t.date)} ${esc(t.day || '')}</span>` +
+    `<span class="tmr-wx"><svg aria-hidden="true"><use href="#${wxId(t.icon, 12)}"/></svg>${esc(t.label || '')}</span></div>` +
+    `<div class="tmr-nums"><span class="tmr-chip">${esc(fmt(t.tempMin, true))}〜${esc(fmt(t.tempMax, true))}℃</span>` +
+    `<span class="tmr-chip${pc ? ' ' + pc : ''}">降水${esc(fmt(t.maxPop, false))}%</span>` +
+    `<span class="tmr-chip${wc ? ' ' + wc : ''}">風${esc(fmt(t.maxWind, false))}m</span></div>` +
+    `${sub ? `<div class="tmr-sub">${esc(sub)}</div>` : ''}</div>`;
+}
+
 export function renderInnerHtml(d) {
   const dayCls = d.day === 'Sat' ? 'is-sat' : d.day === 'Sun' ? 'is-sun' : '';
   const slots = d.weather.slots;
@@ -114,17 +131,17 @@ export function renderInnerHtml(d) {
   )).join('');
 
   return [
-    `<header><div class="brand">MORNING BRIEFING</div><div class="date" id="hdrDate">${esc(d.date)} <span class="date-day ${dayCls}">${esc(d.day)}</span></div></header>`,
-    `<section class="card card-weather"><div class="section-title" id="wxTitle">WEATHER &amp; OUTFIT（${esc(d.weather.location)}）</div><p class="lead" id="wxLead">${esc(d.weather.lead)}</p>`,
+    `<header><div class="brand"><span class="brand-grid" aria-hidden="true"><i style="background:#5551FF"></i><i style="background:#FFC700"></i><i style="background:#F24E1E"></i><i style="background:#0ACF83"></i></span>MORNING BRIEFING</div><div class="date" id="hdrDate">${esc(d.date)} <span class="date-day ${dayCls}">${esc(d.day)}</span></div></header>`,
+    `<section class="card"><div class="sec-head"><span class="sec-tile tile-yl" aria-hidden="true">☀</span><div class="section-title" id="wxTitle">WEATHER &amp; OUTFIT（${esc(d.weather.location)}）</div></div><p class="lead" id="wxLead">${esc(d.weather.lead)}</p>`,
     `<table class="weather-table" id="wxTbl" aria-label="千代田区の3時間天気"><thead><tr><th>時</th>${heads}</tr></thead><tbody><tr><th>天気</th>${icons}</tr><tr><th>℃</th>${temps}</tr><tr><th>降水%</th>${pops}</tr><tr><th>風m</th>${winds}</tr></tbody></table>`,
-    `<div class="meta-list" id="wxMeta">${metaHtml}</div></section>`,
-    `<section class="card card-news"><div class="section-title">TOP NEWS（過去24時間）</div><p class="lead" id="nwLead">${esc(d.news.lead)}</p><div id="nwBody">${newsHtml}</div></section>`,
-    `<section class="card card-phrase"><div class="section-title">TODAY'S PHRASE</div><p class="lead" id="phLead">${esc(d.phrase.lead)}</p>`,
+    `<div class="meta-list" id="wxMeta">${metaHtml}</div><div id="wxTmr">${renderTomorrowHtml(d.weather.tomorrow)}</div></section>`,
+    `<section class="card"><div class="sec-head"><span class="sec-tile tile-bl" aria-hidden="true">#</span><div class="section-title">TOP NEWS（過去24時間）</div></div><p class="lead" id="nwLead">${esc(d.news.lead)}</p><div id="nwBody">${newsHtml}</div></section>`,
+    `<section class="card"><div class="sec-head"><span class="sec-tile tile-gr" aria-hidden="true">”</span><div class="section-title">TODAY'S PHRASE</div></div><p class="lead" id="phLead">${esc(d.phrase.lead)}</p>`,
     `<div class="phrase-hero"><div class="phrase-en" id="phraseEn">${esc(d.phrase.en)}</div><div class="phrase-ja" id="phJa">${esc(d.phrase.ja)}</div>`,
-    `<div class="phrase-actions"><button type="button" class="pill-btn" id="speakBtn">🔊 聴く</button><button type="button" class="pill-btn" id="copyBtn">コピー</button></div></div>`,
+    `<div class="phrase-actions"><button type="button" class="pill-btn primary" id="speakBtn">🔊 聴く</button><button type="button" class="pill-btn" id="copyBtn">コピー</button></div></div>`,
     `<div class="phrase-grid"><p class="phrase-detail" id="phScene"><strong>使う場面：</strong>${esc(d.phrase.scene)}</p><p class="phrase-detail" id="phNote"><strong>ひとこと：</strong>${esc(d.phrase.note)}</p></div></section>`,
-    `<section class="card card-spark"><svg class="spark-ornament" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6l4.5 15.5L52 26l-15.5 4.5L32 46l-4.5-15.5L12 26l15.5-4.5L32 6z" fill="currentColor"/><circle cx="51" cy="13" r="2.2" fill="currentColor"/><circle cx="15" cy="49" r="1.8" fill="currentColor"/></svg>`,
-    `<div class="section-title">TODAY'S SPARK</div><p class="lead" id="spLead">${esc(d.spark.lead)}</p><p class="spark-body" id="spBody">${esc(d.spark.body)}</p>`,
+    `<section class="card"><div class="spark-sticker" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" fill="#FFC700" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg></div>`,
+    `<div class="sec-head"><span class="sec-tile tile-or" aria-hidden="true">★</span><div class="section-title">TODAY'S SPARK</div></div><p class="lead" id="spLead">${esc(d.spark.lead)}</p><p class="spark-body" id="spBody">${esc(d.spark.body)}</p>`,
     `<button type="button" class="spark-action" id="sparkAction" aria-pressed="false"><span class="spark-check" aria-hidden="true">✓</span><span><span class="spark-action-tag">今日の小さな楽しみ（タップでチェック）</span><span id="spActText">${esc(d.spark.action)}</span></span></button></section>`,
     `<footer><div id="srcLinks">出典：${sourcesHtml}</div><div class="pwa-hint" id="pwaHint"><span>ホーム画面に追加すると次回から一瞬で開きます</span><button type="button" id="pwaInstallBtn">追加</button></div></footer>`,
   ].join('');

@@ -158,6 +158,7 @@ export function buildBriefingPayload({ date, day, updatedAt, weather, gen, citat
       outfitNote: weather.outfitNote,
       rainGear: weather.rainGear,
       warning: weather.warning,
+      tomorrow: weather.tomorrow || null,
     },
     news: gen.news,
     phrase: gen.phrase,
